@@ -45,7 +45,7 @@ jobs:
       - name: Validate and append articles
         env:
           ARTICLE_JSON: ${{ inputs.article_json }}
-        run: python scripts/publish_articles.py
+        run: python publish_articles.py
 
       - name: Commit updated archive
         env:
