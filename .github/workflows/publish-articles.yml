@@ -4,6 +4,12 @@ name: Publish articles
 on:
   workflow_dispatch:
     inputs:
+      target_branch:
+        description: '記事の保存先ブランチ'
+        required: true
+        type: choice
+        options:
+          - feature/news-integration
       article_json:
         description: 'ChatGPTが出力した記事JSON（記事オブジェクト1件、または配列）'
         required: true
@@ -13,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: publish-articles-${{ github.ref }}
+  group: publish-articles-${{ inputs.target_branch }}
   cancel-in-progress: false
 
 jobs:
@@ -21,19 +27,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Protect main branch
+      - name: Protect target branch
         env:
-          TARGET_BRANCH: ${{ github.ref_name }}
+          TARGET_BRANCH: ${{ inputs.target_branch }}
         run: |
           if [ "$TARGET_BRANCH" != "feature/news-integration" ]; then
             echo "Error: Publishing is allowed only on feature/news-integration."
             exit 1
           fi
 
-      - name: Checkout selected branch
+      - name: Checkout target branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ inputs.target_branch }}
           persist-credentials: true
 
       - name: Validate and append articles
@@ -43,7 +49,7 @@ jobs:
 
       - name: Commit updated archive
         env:
-          TARGET_BRANCH: ${{ github.ref_name }}
+          TARGET_BRANCH: ${{ inputs.target_branch }}
         run: |
           if git diff --quiet -- articles.json; then
             echo "No new article to publish."
