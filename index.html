@@ -29,31 +29,85 @@ nav{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}button,.tab{border:1px sol
 <div class="footer">既読状態はこの端末のブラウザに自動保存されます。記事を開くと既読になり、手動操作は不要です。</div>
 </main>
 <script>
-const articles=[
-{id:"demo-001",date:"2026-11-28",region:"欧州",category:"美術館・制度",title:"美術館の公共性を問い直す、新たな制度改革の動き",summary:"美術館の運営と公共的責任をめぐる制度上の論点を整理するサンプル記事です。",body:"実際の配信では、公式発表や報道を照合し、確認できた事実を中心にニュースの概要と経緯を記述します。",context:"文化政策・行政・資金・機関運営との関係を整理します。",meaning:"美術館の自律性と公共性の関係を考えるための論点を示します。",source:"公式発表・専門媒体（サンプル）"},
-{id:"demo-002",date:"2026-11-28",region:"東アジア",category:"建築",title:"既存建築の再利用をめぐる地域主導の実践",summary:"歴史的建築の保存と地域利用をめぐる動きを紹介するサンプル記事です。",body:"実際の記事では、プロジェクトの主体、対象建築、計画の進捗、地域との関係を記述します。",context:"保存制度、都市計画、地域経済、公共空間の観点から背景を確認します。",meaning:"建築の保存を、物理的な維持だけでなく、社会的な記憶や利用の継承として考えます。",source:"建築専門媒体・自治体資料（サンプル）"},
-{id:"demo-003",date:"2026-11-28",region:"北米",category:"アーカイブ・記憶",title:"美術機関におけるアーカイブ公開と歴史叙述",summary:"所蔵資料の公開が、美術史の記述や機関の自己理解に与える影響を扱うサンプル記事です。",body:"資料の公開範囲、収集経緯、権利処理、検索可能性などを確認し、単なるデジタル化の紹介にとどまらない記事にします。",context:"機関の記録保存方針、資料へのアクセス、歴史叙述の権限を検討します。",meaning:"誰が何を記録し、誰がアクセスできるのかという問いを提示します。",source:"機関アーカイブ・研究機関資料（サンプル）"}
-];
+let articles=[];
 const KEY="art-architecture-daily-read-v1";
 let readIds=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));
 let view="today",filter="すべて";
 const $=id=>document.getElementById(id);
+ function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+ async function loadArticles(){
+  const response=await fetch("./articles.json",{cache:"no-store"});
+  if(!response.ok) throw new Error("記事データを読み込めませんでした。");
+  const data=await response.json();
+  if(!Array.isArray(data)) throw new Error("記事データの形式が正しくありません。");
+  articles=data.filter(a=>a && a.status==="published");
+}
 function persist(){localStorage.setItem(KEY,JSON.stringify([...readIds]));updateStats()}
 function updateStats(){$("total").textContent=articles.length;$("read").textContent=articles.filter(a=>readIds.has(a.id)).length;$("unread").textContent=articles.filter(a=>!readIds.has(a.id)).length}
 function setView(v){view=v;["today","archive","reader"].forEach(x=>$(x).classList.toggle("hidden",x!==v));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));}
-function renderFilters(){const cats=["すべて",...new Set(articles.map(a=>a.category)),...new Set(articles.map(a=>a.region))];$("filters").innerHTML=cats.map(c=>`<button class="${filter===c?"active":""}" data-filter="${c}">${c}</button>`).join("");$("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;renderFilters();renderList()})}
-function card(a){return `<button class="card" data-id="${a.id}"><span class="tag">${a.category}</span><span class="meta">${a.region} · ${a.date}</span><span class="read">${readIds.has(a.id)?"既読":"未読"}</span><h3>${a.title}</h3><p>${a.summary}</p></button>`}
-function renderList(){const items=articles.filter(a=>filter==="すべて"||a.category===filter||a.region===filter);$("list").innerHTML=items.map(card).join("");$("list").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>openArticle(b.dataset.id))}
+function renderFilters(){
+  const cats=["すべて",...new Set(articles.map(a=>a.category)),...new Set(articles.map(a=>a.region))];
+  $("filters").innerHTML=cats.map(c=>
+    `<button class="${filter===c?"active":""}" data-filter="${escapeHTML(c)}">${escapeHTML(c)}</button>`
+  ).join("");
+  $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    filter=b.dataset.filter;
+    renderFilters();
+    renderList();
+  });
+}
+ function card(a){
+  return `<button class="card" data-id="${escapeHTML(a.id)}">
+    <span class="tag">${escapeHTML(a.category)}</span>
+    <span class="meta">${escapeHTML(a.region)} · ${escapeHTML(a.date)}</span>
+    <span class="read">${readIds.has(a.id)?"既読":"未読"}</span>
+    <h3>${escapeHTML(a.title)}</h3>
+    <p>${escapeHTML(a.summary)}</p>
+  </button>`;
+}
+ function renderList(){const items=articles.filter(a=>filter==="すべて"||a.category===filter||a.region===filter);$("list").innerHTML=items.map(card).join("");$("list").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>openArticle(b.dataset.id))}
 function renderArchive(q=""){const items=articles.filter(a=>(a.title+a.region+a.category+a.summary).toLowerCase().includes(q.toLowerCase()));$("archiveList").innerHTML=items.map(card).join("");$("archiveList").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>openArticle(b.dataset.id))}
 function openArticle(id){const a=articles.find(x=>x.id===id);if(!a)return;
  // Opening an article immediately marks it read and persists it.
  readIds.add(id);persist();
- $("reader").innerHTML=`<button class="back" id="back">← 一覧に戻る</button><article class="article"><div><span class="tag">${a.category}</span><span class="meta">${a.region} · ${a.date}</span><span class="read">既読</span></div><h2>${a.title}</h2><p>${a.summary}</p><h3>ニュースの概要・経緯</h3><p>${a.body}</p><h3>背景・制度的文脈</h3><p>${a.context}</p><h3>アート／建築界にとっての意味</h3><p>${a.meaning}</p><div class="source"><b>出典</b><br>${a.source}<br><br>※これは画面確認用のサンプル記事です。実際のニュースでは原文タイトル・媒体名・公開日・直接リンクを掲載します。</div></article>`;
+ $("reader").innerHTML=`<button class="back" id="back">← 一覧に戻る</button><article class="article"><div><span class="tag">${escapeHTML(a.category)}</span><span class="meta">${escapeHTML(a.region)} · ${escapeHTML(a.date)}</span><span class="read">既読</span></div><h2>${escapeHTML(a.title)}</h2><p>${escapeHTML(a.summary)}</p><h3>ニュースの概要・経緯</h3><p>${escapeHTML(a.body)}</p><h3>背景・制度的文脈</h3><p>${escapeHTML(a.context)}</p><h3>アート／建築界にとっての意味</h3><p>${escapeHTML(a.meaning)}</p><div class="source"><b>出典</b>
+${(a.sources||[]).map(s=>{
+  try{
+    const url=new URL(s.url);
+    if(!["https:","http:"].includes(url.protocol))return "";
+    return `<p><a href="${escapeHTML(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.publisher)}：${escapeHTML(s.title||s.url)}</a></p>`;
+  }catch(e){
+    return "";
+  }
+}).join("")}
+</div></article>`;
  $("back").onclick=()=>{setView("today");renderList();renderArchive($("search").value)};
  setView("reader");
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{setView(b.dataset.view);if(b.dataset.view==="archive")renderArchive($("search").value)});
 $("search").addEventListener("input",e=>renderArchive(e.target.value));
-renderFilters();renderList();renderArchive();updateStats();
+async function initialize(){
+  try{
+    await loadArticles();
+    renderFilters();
+    renderList();
+    renderArchive();
+    updateStats();
+  }catch(error){
+    $("list").textContent="記事データを読み込めませんでした。";
+    $("archiveList").textContent="記事データを読み込めませんでした。";
+    updateStats();
+    console.error(error);
+  }
+}
+initialize();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script></body></html>
