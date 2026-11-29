@@ -76,5 +76,44 @@
       "歴史叙述"
     ],
     "status": "sample"
+  },
+  {
+    "id": "kanal-brussels-opening-20261129",
+    "topic_id": "kanal-brussels-museum-opening",
+    "date": "2026-11-29",
+    "region": "ベルギー・ブリュッセル",
+    "category": "美術館・文化施設",
+    "title": "旧シトロエン工場を再生したKanal–Centre Pompidou、ブリュッセルで開館",
+    "summary": "2026年11月28日、ブリュッセルでKanal–Centre Pompidouが一般公開された。1930年代の旧シトロエン工場を再生した約4万㎡の複合文化施設で、現代美術、建築、パフォーマンス、映画などを横断する。ポンピドゥー・センターとの長期連携による大規模なコレクション展示を実現する一方、事業費や運営予算、地域社会との関係も問われている。",
+    "body": "2026年11月28日、ブリュッセルに新たな現代美術・建築の拠点Kanal–Centre Pompidouが開館した。施設は1933〜34年に建設された旧シトロエン自動車工場を転用したもので、総面積は約4万㎡。建築改修は、チューリヒのEM2N、ブリュッセルのnoAarchitecten、ロンドンのSergison Bates architectsによる国際チームAtelier Kanalが担当した。\n\n旧建物のショールームや大規模な工業空間を保存・再生しながら、内部に新たな建築ボリュームを組み込むことで、展示、パフォーマンス、映画上映などに対応する空間を整備した。施設内には2万㎡を超える無料利用可能な公共空間、図書館、ワークショップスペース、屋上テラス、子ども向けの屋内遊び場なども設けられている。\n\n開館時には10の展覧会が始まり、中心的な企画の一つである「A truly immense journey」では、1900年代初頭から現在までの芸術をたどる350点以上の作品を展示する。作品の多くはポンピドゥー・センターとKanalのコレクションから構成される。美術展示だけでなく、パフォーマンス、音楽、映画、地域参加型のプログラムを組み合わせた施設運営が構想されている。",
+    "context": "Kanalの計画は、ブリュッセル首都圏、Kanal財団、ポンピドゥー・センターの連携によって2017年に本格化した。両機関の協力は2031年まで続く予定で、ポンピドゥー・センターは所蔵作品の貸与に加え、企画、制作、運営、普及などの専門的支援を行う。\n\nこの事業の背景には、ブリュッセルに近現代美術を代表する大規模な美術館が不足していたという制度的事情がある。一方、旧工場の改修には大きな技術的・財政的負担が伴った。Le Mondeの報道によれば、当初約1億5000万ユーロとされた事業費は、2023年時点の試算で2028年までに約3億9100万ユーロに達する可能性が示されている。また、Kanalの所蔵作品は約100点とされ、開館時の展示ではポンピドゥー・センターなど外部コレクションとの連携が重要な役割を担っている。",
+    "meaning": "Kanalの開館は、産業遺産の再生を美術館建築の問題にとどめず、都市の公共空間や文化インフラの再編へと結びつける事例として注目される。旧工場の空間的特性を残しながら、展示室、図書館、研究機能、パフォーマンス空間、無料の共有空間を組み合わせた構成は、美術館を作品鑑賞のための施設から、都市生活の複合的な基盤へと拡張する試みといえる。\n\nまた、ポンピドゥー・センターとの連携は、国際的なコレクションや専門知を地域の文化施設に接続するモデルを示している。その一方で、外部機関への依存、所蔵品形成、継続的な運営財源、地域住民への開放性と周辺地域のジェントリフィケーションといった課題も残る。建築の再生が都市の文化的活性化を促すと同時に、誰がその恩恵を受けるのかという問いを生む点で、Kanalは今後の文化施設運営を考えるうえでも重要な事例となる。",
+    "sources": [
+      {
+        "publisher": "Kanal",
+        "title": "Kanal opens in Brussels",
+        "url": "https://kanal.brussels/en/press/kanal-opens-brussels"
+      },
+      {
+        "publisher": "Centre Pompidou",
+        "title": "Kanal–Centre Pompidou",
+        "url": "https://www.centrepompidou.fr/en/lieu/kanal-centre-pompidou"
+      },
+      {
+        "publisher": "Le Monde",
+        "title": "After multiple setbacks, Kanal Brussels museum finally opens in partnership with Paris's Centre Pompidou",
+        "url": "https://www.lemonde.fr/en/culture/article/2026/11/28/after-multiple-setbacks-brussels-kanal-museum-finally-opens-in-partnership-with-paris-s-centre-pompidou_6790786_30.html"
+      }
+    ],
+    "keywords": [
+      "Kanal",
+      "ブリュッセル",
+      "Centre Pompidou",
+      "産業遺産",
+      "建築再生",
+      "美術館運営",
+      "公共空間"
+    ],
+    "status": "published"
   }
 ]
